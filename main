@@ -1,0 +1,22 @@
+<html>
+<head>
+  <title>AI Logistics Optimizer</title>
+</head>
+<body>
+  <h1>AI Logistics Optimizer</h1>
+  <p>This is an AI-based logistics optimization platform.</p>
+
+  <h2>Use Case</h2>
+  <p>
+    This system helps optimize freight cost, dispatch planning,
+    and route efficiency using AI.
+  </p>
+
+  <h2>Features</h2>
+  <ul>
+    <li>Freight prediction</li>
+    <li>Route optimization</li>
+    <li>Dispatch planning</li>
+  </ul>
+</body>
+</html>
