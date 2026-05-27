@@ -1,0 +1,184 @@
+/* Services Styling */
+.services-section {
+  padding: 100px 0;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  position: relative;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 2.25rem 2rem;
+  box-shadow: var(--card-shadow);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Accent top bar that fades in on hover */
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-indigo) 0%, var(--accent-violet) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+/* Icon Container Box */
+.service-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+  border: 1px solid rgba(79, 70, 229, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-indigo);
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover .service-icon-box {
+  background: linear-gradient(135deg, var(--accent-indigo) 0%, var(--accent-violet) 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  transform: scale(1.05);
+}
+
+.service-icon-svg {
+  transition: transform 0.3s ease;
+}
+
+.service-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+}
+
+.service-desc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+/* Features Bullet Points */
+.service-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  padding-top: 1.25rem;
+}
+
+.service-bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.bullet-check {
+  color: #10b981; /* Green success indicator */
+  flex-shrink: 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .services-section {
+    padding: 80px 0;
+  }
+  .service-card {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* Enterprise styling overrides */
+.service-card {
+  border-radius: 8px;
+  box-shadow: 0 12px 24px -20px rgba(14, 31, 61, 0.35);
+  transition: all 0.2s ease;
+}
+
+.service-card::before {
+  height: 4px;
+  background: #0b66c3;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  border-color: #aac1de;
+  box-shadow: 0 16px 30px -22px rgba(14, 31, 61, 0.45);
+}
+
+.service-icon-box {
+  border-radius: 6px;
+  background: #eef4fc;
+  border: 1px solid #c7d8ef;
+}
+
+.service-card:hover .service-icon-box {
+  background: #0052cc;
+  box-shadow: 0 8px 16px -10px rgba(0, 82, 204, 0.6);
+}
+
+.service-title {
+  font-size: 1.15rem;
+}
+
+.service-bullet-item {
+  font-size: 0.82rem;
+}
+
+/* Strict enterprise pass */
+.services-section {
+  padding: 116px 0;
+}
+
+.services-grid {
+  gap: 1.6rem;
+}
+
+.service-card {
+  padding: 2.35rem 1.85rem;
+}
+
+.service-title {
+  font-size: 1.22rem;
+}

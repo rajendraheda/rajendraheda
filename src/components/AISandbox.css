@@ -1,0 +1,465 @@
+/* AI Sandbox Styling */
+.sandbox-section {
+  padding: 100px 0;
+  background-color: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.sandbox-panel {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: stretch;
+  margin-top: 2rem;
+}
+
+/* Selector Panel Styles */
+.sandbox-selector {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+  height: 100%;
+}
+
+.selector-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.preset-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.preset-btn:hover:not(.btn-disabled) {
+  transform: translateX(4px);
+  border-color: rgba(79, 70, 229, 0.25);
+  background: var(--bg-secondary);
+}
+
+.preset-btn-active {
+  background: var(--bg-primary);
+  border-color: var(--accent-indigo);
+  box-shadow: 
+    0 10px 25px -10px rgba(79, 70, 229, 0.15),
+    0 0 0 1px var(--accent-indigo);
+}
+
+.preset-emoji {
+  font-size: 1.25rem;
+}
+
+.preset-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.btn-disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Objective box */
+.prompt-display-box {
+  background: var(--bg-primary);
+  border: 1px dashed var(--accent-indigo);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+}
+
+.box-title {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-indigo);
+  margin-bottom: 0.5rem;
+}
+
+.box-content {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Checklist box */
+.checklist-box {
+  background: var(--bg-primary);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  flex-grow: 1;
+}
+
+.sandbox-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.75rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.checklist-icon {
+  font-family: var(--font-mono);
+  font-weight: bold;
+  font-size: 1rem;
+  width: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.checklist-text {
+  transition: all 0.3s ease;
+}
+
+/* Checklist Statuses */
+.checklist-item.pending {
+  color: var(--text-light);
+}
+.checklist-item.pending .checklist-icon {
+  color: #cbd5e1;
+}
+
+.checklist-item.in-progress {
+  color: var(--accent-indigo);
+  font-weight: 600;
+}
+.checklist-item.in-progress .checklist-icon {
+  color: var(--accent-indigo);
+  animation: pulseGlow 1.2s infinite ease-in-out;
+}
+
+.checklist-item.completed {
+  color: #10b981;
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+.checklist-item.completed .checklist-icon {
+  color: #10b981;
+}
+
+/* Terminal Panel Styles */
+.sandbox-terminal {
+  background: var(--bg-primary);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow-hover);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 600px;
+}
+
+.terminal-header {
+  height: 44px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  flex-shrink: 0;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.terminal-dot.red { background-color: #ef4444; }
+.terminal-dot.yellow { background-color: #f59e0b; }
+.terminal-dot.green { background-color: #10b981; }
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.terminal-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--accent-indigo);
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.terminal-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+/* IDE Code Editor Window */
+.terminal-editor {
+  flex-grow: 1;
+  overflow: hidden;
+  padding: 1.5rem;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+}
+
+.code-renderer {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-main);
+  text-align: left;
+  overflow-y: auto;
+  flex-grow: 1;
+  width: 100%;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.cursor-caret {
+  font-weight: bold;
+  color: var(--accent-indigo);
+  animation: cursorBlink 1s infinite steps(2, start);
+}
+
+@keyframes cursorBlink {
+  to { opacity: 0; }
+}
+
+/* Console logs footer window */
+.terminal-console {
+  height: 200px;
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.console-header {
+  height: 28px;
+  background: #e2e8f0;
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.console-logs {
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+  text-align: left;
+}
+
+.log-line {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.log-tag {
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.log-line.info {
+  color: var(--text-muted);
+}
+.log-line.info .log-tag {
+  color: var(--accent-indigo);
+}
+
+.log-line.processing {
+  color: var(--accent-violet);
+}
+.log-line.processing .log-tag {
+  color: var(--accent-violet);
+}
+
+.log-line.success {
+  color: #047857;
+  font-weight: 600;
+}
+.log-line.success .log-tag {
+  color: #10b981;
+}
+
+.animate-fade {
+  animation: logFadeIn 0.3s ease-out forwards;
+}
+
+@keyframes logFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive breakdowns */
+@media (max-width: 1024px) {
+  .sandbox-panel {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .sandbox-terminal {
+    height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sandbox-selector {
+    padding: 1.5rem;
+  }
+  .preset-btn {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Enterprise styling overrides */
+.sandbox-selector,
+.sandbox-terminal {
+  border-radius: 8px;
+  border-color: #cddbee;
+  box-shadow: 0 12px 28px -20px rgba(14, 31, 61, 0.4);
+}
+
+.preset-btn {
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.preset-btn:hover:not(.btn-disabled) {
+  transform: translateX(2px);
+  border-color: #9db8da;
+  background: #f4f8fd;
+}
+
+.preset-btn-active {
+  border-color: #0052cc;
+  box-shadow: 0 0 0 1px #0052cc;
+}
+
+.prompt-display-box {
+  border-radius: 6px;
+  border-style: solid;
+  border-color: #b7cce8;
+  background: #f7faff;
+}
+
+.checklist-box {
+  border-radius: 6px;
+}
+
+.terminal-header,
+.console-header {
+  background: #eef4fc;
+}
+
+.terminal-pill {
+  background: #e8f1fb;
+  color: #0f4d9a;
+}
+
+.log-line.processing,
+.log-line.processing .log-tag {
+  color: #0f4d9a;
+}
+
+/* Strict enterprise pass */
+.sandbox-section {
+  padding: 116px 0;
+}
+
+.sandbox-panel {
+  gap: 2.25rem;
+}
+
+.sandbox-selector {
+  padding: 2.2rem;
+}
+
+.selector-title {
+  font-size: 1.02rem;
+  letter-spacing: 0.07em;
+}
+
+.preset-emoji {
+  font-size: 1.05rem;
+  opacity: 0.75;
+}
+
+.checklist-item {
+  font-size: 0.84rem;
+}
+
+.checklist-item.completed {
+  text-decoration: none;
+  opacity: 0.95;
+}
+
+.sandbox-terminal {
+  height: 560px;
+}
+
+.terminal-editor {
+  padding: 1.2rem;
+}
+
+.terminal-console {
+  height: 170px;
+}
+
+.cursor-caret,
+.animate-fade {
+  animation: none;
+}
